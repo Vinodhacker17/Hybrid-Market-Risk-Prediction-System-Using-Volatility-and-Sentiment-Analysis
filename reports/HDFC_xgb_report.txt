@@ -1,0 +1,15 @@
+Stock: HDFC
+Model: XGBoost
+Accuracy: 88.52%
+F1 Weighted: 0.886
+F1 Macro: 0.87
+
+              precision    recall  f1-score   support
+
+        High       0.85      0.82      0.84        28
+         Low       0.93      0.88      0.90       256
+      Medium       0.84      0.91      0.87       204
+
+    accuracy                           0.89       488
+   macro avg       0.87      0.87      0.87       488
+weighted avg       0.89      0.89      0.89       488

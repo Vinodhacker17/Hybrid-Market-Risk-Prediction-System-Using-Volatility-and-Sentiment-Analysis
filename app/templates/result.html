@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risk Analysis — {{ result.stock }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-brand">
+        <div class="nav-logo"></div>
+        <span>RiskAI</span>
+    </div>
+    <a href="/" class="nav-back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        Back
+    </a>
+</nav>
+
+<div class="container">
+
+    <!-- STOCK HEADER -->
+    <div class="result-hero">
+        <div class="result-stock-info">
+            <img src="https://logo.clearbit.com/{% if result.stock == 'TCS' %}tcs.com{% elif result.stock == 'Infosys' %}infosys.com{% elif result.stock == 'Reliance' %}ril.com{% elif result.stock == 'HDFC' %}hdfcbank.com{% else %}icicibank.com{% endif %}"
+                 class="result-logo"
+                 onerror="this.style.display='none'"
+                 alt="{{ result.stock }}">
+            <div>
+                <h1>{{ result.stock }}</h1>
+                <p>{{ result.actual_date }} &nbsp;·&nbsp; {{ result.model_type }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- RISK CARD -->
+    <div class="risk-main-card risk-card-{{ result.prediction | lower }}">
+        <div class="risk-left">
+            <div class="risk-label-small">PREDICTED RISK LEVEL</div>
+            <div class="risk-level">{{ result.prediction }}</div>
+            <div class="risk-conf">{{ result.confidence }}% confidence</div>
+        </div>
+        <div class="risk-right">
+            <div class="risk-indicator risk-ind-{{ result.prediction | lower }}"></div>
+        </div>
+    </div>
+
+    <!-- PROB BARS -->
+    <div class="main-card" style="margin-bottom:20px;">
+        <div class="section-label">Probability Distribution</div>
+        {% for i in range(result.classes | length) %}
+        <div class="prob-row">
+            <span class="prob-label">{{ result.classes[i] }}</span>
+            <div class="prob-track">
+                <div class="prob-fill prob-{{ result.classes[i] | lower }}"
+                     style="width:{{ result.proba[i] }}%"></div>
+            </div>
+            <span class="prob-pct">{{ result.proba[i] }}%</span>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- NEWS -->
+    <div class="main-card" style="margin-bottom:20px;">
+        <div class="section-label">News Around {{ result.actual_date }}</div>
+        <p class="card-sub">Financial headlines from this period influencing market risk</p>
+
+        {% if news %}
+        <div class="news-list">
+            {% for article in news %}
+            <a href="{{ article.url }}" target="_blank" class="news-item">
+                <div class="news-top">
+                    <span class="news-src">{{ article.source }}</span>
+                    <span class="news-date">{{ article.date }}</span>
+                </div>
+                <div class="news-title">{{ article.title }}</div>
+                {% if article.summary %}
+                <div class="news-body">{{ article.summary }}</div>
+                {% endif %}
+            </a>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <p>No news found for this date range.</p>
+            <small>Try selecting a date between 2015–2020</small>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- EXPLANATION -->
+    <div class="main-card" style="margin-bottom:20px;">
+        <div class="section-label">Why This Prediction?</div>
+        <div class="explanation-box">{{ result.explanation }}</div>
+
+        <div class="section-label" style="margin-top:20px;">
+            Top Contributing Features
+        </div>
+        <div class="features-list">
+            {% for feat, val in result.top_features %}
+            <div class="feature-row">
+                <div class="feat-left">
+                    <div class="feat-dot {{ 'pos-dot' if val > 0 else 'neg-dot' }}"></div>
+                    <span class="feat-name">
+                        {{ feat.replace('_', ' ').title() }}
+                    </span>
+                </div>
+                <span class="feat-val {{ 'feat-pos' if val > 0 else 'feat-neg' }}">
+                    {{ '+' if val > 0 else '' }}{{ val }}
+                </span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- HISTORY -->
+    <div class="main-card" style="margin-bottom:20px;">
+        <div class="section-label">30-Day Risk History</div>
+        <p class="card-sub">Risk levels for 30 trading days before selected date</p>
+        <div class="history-grid">
+            {% for row in result.history %}
+            <div class="hist-cell hist-{{ row.risk_label | lower }}">
+                <div class="hist-date">{{ row.date[5:] }}</div>
+                <div class="hist-label">{{ row.risk_label }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    <!-- MODEL COMPARISON CHART -->
+    <div class="main-card" style="margin-bottom:20px;">
+        <div class="section-label">Model Comparison for {{ result.stock }}</div>
+        <p class="card-sub">How both models predicted risk for {{ result.actual_date }}</p>
+        
+        <div class="model-comparison-grid">
+            <div class="model-comp-card">
+                <div class="model-comp-header">
+                    <div class="model-comp-icon team1-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="model-comp-name">Random Forest</div>
+                        <div class="model-comp-desc">Team 1</div>
+                    </div>
+                </div>
+                <div class="model-comp-result">
+                    <div class="comp-risk-badge comp-{{ result.model1_prediction | lower }}">
+                        {{ result.model1_prediction }}
+                    </div>
+                    <div class="comp-confidence">{{ result.model1_confidence }}%</div>
+                </div>
+            </div>
+
+            <div class="model-comp-card">
+                <div class="model-comp-header">
+                    <div class="model-comp-icon team2-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="model-comp-name">XGBoost</div>
+                        <div class="model-comp-desc">Team 2</div>
+                    </div>
+                </div>
+                <div class="model-comp-result">
+                    <div class="comp-risk-badge comp-{{ result.model2_prediction | lower }}">
+                        {{ result.model2_prediction }}
+                    </div>
+                    <div class="comp-confidence">{{ result.model2_confidence }}%</div>
+                </div>
+            </div>
+        </div>
+
+        <canvas id="modelComparisonChart" style="margin-top:24px;"></canvas>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script>
+        const compCtx = document.getElementById('modelComparisonChart').getContext('2d');
+        
+        new Chart(compCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Random Forest', 'XGBoost'],
+                datasets: [{
+                    label: 'Confidence Score',
+                    data: [{{ result.model1_confidence }}, {{ result.model2_confidence }}],
+                    backgroundColor: [
+                        'rgba(99, 102, 241, 0.8)',
+                        'rgba(245, 158, 11, 0.8)'
+                    ],
+                    borderColor: [
+                        'rgba(99, 102, 241, 1)',
+                        'rgba(245, 158, 11, 1)'
+                    ],
+                    borderWidth: 2,
+                    borderRadius: 10,
+                    barThickness: 60 // Slightly thinner bars for a cleaner look
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                aspectRatio: 2, // Changed from 3 to 2 to make the chart taller/less squashed
+                animation: {
+                    duration: 1200,
+                    easing: 'easeInOutQuart'
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: 'rgba(13, 13, 26, 0.95)',
+                        titleColor: '#f1f1f5',
+                        bodyColor: '#9898b0',
+                        borderColor: 'rgba(255, 255, 255, 0.1)',
+                        borderWidth: 1,
+                        padding: 12,
+                        callbacks: {
+                            label: function(context) {
+                                return 'Predicted: ' + 
+                                    (context.dataIndex === 0 ? '{{ result.model1_prediction }}' : '{{ result.model2_prediction }}') +
+                                    ' (' + context.parsed.y + '% confidence)';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: { display: false },
+                        ticks: {
+                            color: '#9898b0',
+                            font: { size: 14, weight: '600' }
+                        },
+                        border: { color: 'rgba(255, 255, 255, 0.07)' }
+                    },
+                    y: {
+                        beginAtZero: false,
+                        min: 0,   // Start from 0 for a better visual scale
+                        max: 100, // Hard limit at 100%
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.05)',
+                            drawBorder: false
+                        },
+                        ticks: {
+                            stepSize: 20, // This is the fix! Shows 0, 20, 40, 60, 80, 100
+                            color: '#9898b0',
+                            font: { size: 12 },
+                            callback: function(value) {
+                                return value + '%';
+                            }
+                        },
+                        border: { display: false }
+                    }
+                }
+            }
+        });
+    </script>
+    <a href="/" class="analyze-btn" style="display:flex; text-decoration:none; margin-bottom:40px;">
+        <span>Analyze Another Stock</span>
+        <svg width="18" height="18" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+        </svg>
+    </a>
+
+</div>
+</body>
+</html>

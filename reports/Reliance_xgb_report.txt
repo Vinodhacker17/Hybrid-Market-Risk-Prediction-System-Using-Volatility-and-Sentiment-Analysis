@@ -1,0 +1,15 @@
+Stock: Reliance
+Model: XGBoost
+Accuracy: 90.78%
+F1 Weighted: 0.908
+F1 Macro: 0.878
+
+              precision    recall  f1-score   support
+
+        High       0.81      0.81      0.81        21
+         Low       0.95      0.89      0.92       235
+      Medium       0.88      0.94      0.91       232
+
+    accuracy                           0.91       488
+   macro avg       0.88      0.88      0.88       488
+weighted avg       0.91      0.91      0.91       488

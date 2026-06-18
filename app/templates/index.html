@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Risk Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-brand">
+        <div class="nav-logo"></div>
+        <span>RiskAI</span>
+    </div>
+    <div class="nav-tag">NSE Market Intelligence</div>
+</nav>
+
+<div class="container">
+
+    <div class="hero">
+        <div class="hero-badge">AI-Powered · Real-Time · Explainable</div>
+        <h1>Market Risk <br><span>Intelligence</span></h1>
+        <p>Predict next-day market risk for Indian equities using
+        machine learning, volatility analysis and sentiment signals</p>
+    </div>
+
+    <div class="main-card">
+        <form action="/predict" method="POST">
+
+            <!-- STOCK -->
+            <div class="section-label">Select Stock</div>
+            <div class="stock-grid">
+
+                <label class="stock-card">
+                    <input type="radio" name="stock" value="TCS" checked>
+                    <span>
+                        <img src="https://logo.clearbit.com/tcs.com"
+                             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+                             class="company-logo" alt="TCS">
+                        <div class="logo-fallback tcs-fb">TCS</div>
+                        <div class="stock-name">Tata Consultancy</div>
+                        <div class="stock-meta">NSE: TCS</div>
+                    </span>
+                </label>
+
+                <label class="stock-card">
+                    <input type="radio" name="stock" value="Infosys">
+                    <span>
+                        <img src="https://logo.clearbit.com/infosys.com"
+                             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+                             class="company-logo" alt="Infosys">
+                        <div class="logo-fallback infy-fb">INFY</div>
+                        <div class="stock-name">Infosys Ltd</div>
+                        <div class="stock-meta">NSE: INFY</div>
+                    </span>
+                </label>
+
+                <label class="stock-card">
+                    <input type="radio" name="stock" value="Reliance">
+                    <span>
+                        <img src="https://logo.clearbit.com/ril.com"
+                             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+                             class="company-logo" alt="Reliance">
+                        <div class="logo-fallback rel-fb">RIL</div>
+                        <div class="stock-name">Reliance Ind.</div>
+                        <div class="stock-meta">NSE: RELIANCE</div>
+                    </span>
+                </label>
+
+                <label class="stock-card">
+                    <input type="radio" name="stock" value="HDFC">
+                    <span>
+                        <img src="https://logo.clearbit.com/hdfcbank.com"
+                             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+                             class="company-logo" alt="HDFC">
+                        <div class="logo-fallback hdfc-fb">HDFC</div>
+                        <div class="stock-name">HDFC Bank</div>
+                        <div class="stock-meta">NSE: HDFCBANK</div>
+                    </span>
+                </label>
+
+                <label class="stock-card">
+                    <input type="radio" name="stock" value="ICICI">
+                    <span>
+                        <img src="https://logo.clearbit.com/icicibank.com"
+                             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+                             class="company-logo" alt="ICICI">
+                        <div class="logo-fallback icici-fb">ICICI</div>
+                        <div class="stock-name">ICICI Bank</div>
+                        <div class="stock-meta">NSE: ICICIBANK</div>
+                    </span>
+                </label>
+
+            </div>
+
+            <!-- MODEL -->
+            <div class="section-label" style="margin-top:28px;">Select Model</div>
+            <div class="model-grid">
+                <label class="model-card">
+                    <input type="radio" name="model_type" value="team1" checked>
+                    <span>
+                        <div class="model-icon-wrap team1-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                <path d="M2 17l10 5 10-5"/>
+                                <path d="M2 12l10 5 10-5"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="model-name">Random Forest</div>
+                            <div class="model-desc">Team 1 · Explainable AI · SHAP</div>
+                        </div>
+                        <div class="model-badge">84%</div>
+                    </span>
+                </label>
+                <label class="model-card">
+                    <input type="radio" name="model_type" value="team2">
+                    <span>
+                        <div class="model-icon-wrap team2-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="model-name">XGBoost</div>
+                            <div class="model-desc">Team 2 · Higher Accuracy</div>
+                        </div>
+                        <div class="model-badge">87%</div>
+                    </span>
+                </label>
+            </div>
+
+            <!-- DATE -->
+            <div class="section-label" style="margin-top:28px;">Select Date</div>
+            <div class="date-wrap">
+                <svg class="date-icon" width="16" height="16" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                <input type="date" name="selected_date"
+                       min="2015-01-01" max="2020-12-31"
+                       value="2019-01-15" class="date-input">
+            </div>
+            <p class="date-hint">
+                Available range: Jan 2015 – Dec 2020 (news dataset coverage)
+            </p>
+
+            <button type="submit" class="analyze-btn">
+                <span>Analyze Risk</span>
+                <svg width="18" height="18" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="2.5">
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </button>
+
+        </form>
+    </div>
+
+    <!-- RISK LEGEND -->
+    <div class="legend-grid">
+        <div class="legend-item">
+            <div class="legend-dot low-dot"></div>
+            <div>
+                <div class="legend-title">Low Risk</div>
+                <div class="legend-desc">Volatility &lt; 1% · Calm market</div>
+            </div>
+        </div>
+        <div class="legend-item">
+            <div class="legend-dot med-dot"></div>
+            <div>
+                <div class="legend-title">Medium Risk</div>
+                <div class="legend-desc">Volatility 1–2% · Uncertain</div>
+            </div>
+        </div>
+        <div class="legend-item">
+            <div class="legend-dot high-dot"></div>
+            <div>
+                <div class="legend-title">High Risk</div>
+                <div class="legend-desc">Volatility &gt; 2% · Volatile</div>
+            </div>
+        </div>
+    </div>
+<!-- MODEL PERFORMANCE COMPARISON -->
+    <div class="performance-section">
+        <div class="perf-header">
+            <h2>Model Performance Comparison</h2>
+            <p>Accuracy scores across 5 NSE stocks (10 years historical data)</p>
+        </div>
+        <canvas id="performanceChart"></canvas>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script>
+        const ctx = document.getElementById('performanceChart').getContext('2d');
+        
+        const stockData = {
+            labels: ['TCS', 'Infosys', 'Reliance', 'HDFC Bank', 'ICICI Bank'],
+            datasets: [
+                {
+                    label: 'Random Forest',
+                    data: [84.84, 81.15, 86.68, 85.45, 81.76],
+                    backgroundColor: 'rgba(99, 102, 241, 0.8)',
+                    borderColor: 'rgba(99, 102, 241, 1)',
+                    borderWidth: 2,
+                    borderRadius: 8,
+                    barThickness: 40
+                },
+                {
+                    label: 'XGBoost',
+                    data: [87.30, 84.22, 90.78, 88.52, 86.89],
+                    backgroundColor: 'rgba(245, 158, 11, 0.8)',
+                    borderColor: 'rgba(245, 158, 11, 1)',
+                    borderWidth: 2,
+                    borderRadius: 8,
+                    barThickness: 40
+                }
+            ]
+        };
+
+        const config = {
+            type: 'bar',
+            data: stockData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                aspectRatio: 2.5,
+                animation: {
+                    duration: 1500,
+                    easing: 'easeInOutQuart'
+                },
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top',
+                        labels: {
+                            color: '#9898b0',
+                            font: { size: 14, weight: '600' },
+                            padding: 20,
+                            usePointStyle: true,
+                            pointStyle: 'circle'
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(13, 13, 26, 0.95)',
+                        titleColor: '#f1f1f5',
+                        bodyColor: '#9898b0',
+                        borderColor: 'rgba(255, 255, 255, 0.1)',
+                        borderWidth: 1,
+                        padding: 12,
+                        displayColors: true,
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': ' + context.parsed.y + '%';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            color: '#9898b0',
+                            font: { size: 13, weight: '600' }
+                        },
+                        border: {
+                            color: 'rgba(255, 255, 255, 0.07)'
+                        }
+                    },
+                    y: {
+                        beginAtZero: false,
+                        min: 75,
+                        max: 95,
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.05)',
+                            drawBorder: false
+                        },
+                        ticks: {
+                            color: '#9898b0',
+                            font: { size: 12 },
+                            callback: function(value) {
+                                return value + '%';
+                            }
+                        },
+                        border: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        };
+
+        new Chart(ctx, config);
+    </script>
+    <div class="footer">
+        Powered by RandomForest + XGBoost &nbsp;·&nbsp;
+        SHAP Explainability &nbsp;·&nbsp;
+        NSE Data 2015–2024
+    </div>
+
+</div>
+</body>
+</html>

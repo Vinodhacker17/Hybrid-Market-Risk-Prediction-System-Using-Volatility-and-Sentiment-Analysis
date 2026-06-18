@@ -1,0 +1,14 @@
+Stock: Reliance
+Accuracy: 86.68%
+F1 Weighted: 0.867
+F1 Macro: 0.806
+
+              precision    recall  f1-score   support
+
+        High       0.67      0.67      0.67        21
+         Low       0.88      0.90      0.89       235
+      Medium       0.87      0.85      0.86       232
+
+    accuracy                           0.87       488
+   macro avg       0.81      0.81      0.81       488
+weighted avg       0.87      0.87      0.87       488
