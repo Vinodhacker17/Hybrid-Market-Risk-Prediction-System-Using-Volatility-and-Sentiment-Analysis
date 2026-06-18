@@ -10,7 +10,7 @@ The Hybrid Market Risk Prediction System is a machine learning application desig
 ---
 
 ## 🏗️ System Architecture
-<img width="800" alt="system_architecture" src="YOUR_ARCHITECTURE_IMAGE_LINK_HERE" />
+<img width="800" alt="system_architecture" src="https://github.com/user-attachments/assets/61f0549a-7505-48b8-958b-3b2b134cfc12" />
 
 ---
 
@@ -24,20 +24,20 @@ The Hybrid Market Risk Prediction System is a machine learning application desig
 
 ## 📸 App Screenshots
 
-| Performance Comparison | AI Risk Analytics |
-|:---:|:---:|
-| <img width="300" alt="homepage_comparison" src="IMAGE_LINK_1" /> | <img width="300" alt="risk_prediction_results" src="IMAGE_LINK_2" /> |
-
-| Historical Probability Trends | SHAP Feature Importance |
-|:---:|:---:|
-| <img width="300" alt="30_day_risk_history" src="IMAGE_LINK_3" /> | <img width="300" alt="shap_explanation_chart" src="IMAGE_LINK_4" /> |
+| Dashboard Interface | Model Metrics & Performance |
+| :---: | :---: |
+| <img width="300" alt="homepage" src="https://github.com/user-attachments/assets/8029eab8-bef4-47b3-8483-21b47d9ef85b" /> | <img width="300" alt="performance" src="https://github.com/user-attachments/assets/a568dbcf-40f6-4f7e-bbab-c44e77b85ea2" /> |
+| **30-Day Risk History** | **Prediction Result (Random Forest)** |
+| <img width="300" alt="history" src="https://github.com/user-attachments/assets/5e3b74e4-13b6-4f19-84b3-ed3318069444" /> | <img width="300" alt="result" src="https://github.com/user-attachments/assets/f6a91894-fcd1-4367-ae2b-ccbafe259022" /> |
+| **XGBoost Model Confidence** | **Detailed Stock Performance Table** |
+| <img width="300" alt="xgboost" src="https://github.com/user-attachments/assets/944456bb-4dff-4628-babb-57636c54a205" /> | <img width="300" alt="metrics" src="https://github.com/user-attachments/assets/965adde0-7f58-46c4-822d-5a408cc15247" /> |
 
 ---
 
 ## 💻 Tech Stack
 * **Frontend:** HTML5, CSS3, JavaScript (Chart.js)
 * **Backend:** Python, Flask
-* **Machine Learning & AI:** XGBoost, scikit-learn, SHAP
+* **Machine Learning & AI:** RandomForest, XGBoost, scikit-learn, SHAP
 * **Data Engineering:** pandas, numpy, yfinance, NLTK (VADER)
 * **Development Hardware:** MacBook M4, Samsung T7 External SSD
 
